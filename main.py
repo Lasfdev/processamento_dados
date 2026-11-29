@@ -1,4 +1,7 @@
 # %%
+import os
+from pathlib import Path
+from dotenv import load_dotenv
 import pandas as pd
 import mlflow
 import mlflow.sklearn
@@ -13,9 +16,15 @@ import matplotlib.pyplot as plt
 from sklearn.metrics import ConfusionMatrixDisplay
 
 
-# carregando o dataset
 # %%
-df = pd.read_csv("/home/lais/Projetos/portfolio/processamento_dados/data/data.csv",sep=",")
+pasta_atual = Path(__file__).resolve().parent
+load_dotenv(dotenv_path=pasta_atual/".env") # Carrega as variáveis do .env para o ambiente
+
+# %% 
+path = os.getenv("CSV_PATH")
+
+# %%
+df = pd.read_csv(path,sep=",")
 df
 
 # %%
