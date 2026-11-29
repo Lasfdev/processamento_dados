@@ -16,7 +16,5 @@ novos_dados = pd.DataFrame({
     'plano': ['Basico', 'Premium', 'Basico', 'Intermediario', 'Premium']
 })
 
-
-# o pipeline vai imputar, escalar, fazer o one-hot encoding e prever sozinho
 previsoes = modelo_carregado.predict(novos_dados)
 print("Previsões:", previsoes)

@@ -108,6 +108,3 @@ with mlflow.start_run(run_name="LogistcRegression_com_preprocessamento"):
 
     print(f"Run concluída! Acurácia: {acuracia:.2f}")
     print(f"Run f1: {f1}")
-
-# %%
-df.head(5)
