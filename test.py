@@ -1,8 +1,17 @@
+import os
+from pathlib import Path
+from dotenv import load_dotenv
 import mlflow
 import pandas as pd
 import numpy as np
 
-run_id = "ad90830b88834150be31325c529f3e41"
+# Carrega as variáveis do .env para o ambiente
+pasta_atual = Path(__file__).resolve().parent
+load_dotenv(dotenv_path=pasta_atual/".env") 
+
+id_modelo = os.getenv("ID_MODELO")
+
+run_id = id_modelo
 model_uri = f"runs:/{run_id}/modelo_pipeline"
 
 # carrega o pipelie salvo
