@@ -4,3 +4,4 @@ data
 mlflow.db
 mlruns/
 mlartifacts/
+.env
